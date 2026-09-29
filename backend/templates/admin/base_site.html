@@ -1,0 +1,18 @@
+{% extends "admin/base.html" %}
+{% load i18n static %}
+
+{% block title %}{% if subtitle %}{{ subtitle }} | {% endif %}{{ title }} | Medyxia{% endblock %}
+
+{% block extrastyle %}{{ block.super }}<link rel="stylesheet" href="{% static 'portal/admin.css' %}">{% endblock %}
+
+{% block branding %}
+<div id="site-name">
+  <a href="{% url 'admin:index' %}" class="medyxia-admin-brand">
+    <span class="medyxia-admin-mark" aria-hidden="true"></span>
+    <span class="medyxia-admin-brand-copy"><strong>Medyxia</strong><small>ADMINISTRACIÓN TÉCNICA</small></span>
+  </a>
+</div>
+{% if user.is_anonymous %}{% include "admin/color_theme_toggle.html" %}{% endif %}
+{% endblock %}
+
+{% block nav-global %}{% if perms.portal.view_submission %}<a class="medyxia-admin-portal-link" href="{% url 'portal-home' %}">Portal de gestión <span aria-hidden="true">↗</span></a>{% endif %}{% endblock %}

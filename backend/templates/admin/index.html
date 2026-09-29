@@ -1,0 +1,44 @@
+{% extends "admin/base_site.html" %}
+{% load i18n static log %}
+
+{% block extrastyle %}{{ block.super }}<link rel="stylesheet" href="{% static 'admin/css/dashboard.css' %}">{% endblock %}
+{% block coltype %}colMS{% endblock %}
+{% block bodyclass %}{{ block.super }} dashboard medyxia-admin-home{% endblock %}
+{% block nav-breadcrumbs %}{% endblock %}
+{% block nav-sidebar %}{% endblock %}
+{% block content_title %}{% endblock %}
+
+{% block content %}
+<div class="medyxia-admin-intro">
+  <div>
+    <span class="medyxia-admin-eyebrow">ÁREA PRIVADA · MEDYXIA</span>
+    <h1>Administración técnica</h1>
+    <p>Gestiona accesos, contenido y registros de la plataforma desde un mismo lugar.</p>
+  </div>
+  {% if perms.portal.view_submission %}<a href="{% url 'portal-home' %}" class="medyxia-admin-intro-link">Ir al portal de gestión <span aria-hidden="true">→</span></a>{% endif %}
+</div>
+<div class="medyxia-admin-layout">
+  <section id="content-main" aria-label="Herramientas disponibles">
+    <div class="medyxia-admin-section-heading"><span>HERRAMIENTAS</span><h2>Tu espacio de trabajo</h2><p>Accede a las funciones permitidas para tu cuenta.</p></div>
+    <div class="medyxia-admin-apps">{% include "admin/app_list.html" with app_list=app_list show_changelinks=True %}</div>
+  </section>
+  <aside id="content-related" aria-label="Actividad reciente">
+    <div class="module" id="recent-actions-module">
+      <h2>Actividad reciente</h2>
+      <p class="medyxia-admin-aside-intro">Últimos cambios realizados con tu cuenta.</p>
+      {% get_admin_log 8 as admin_log for_user user %}
+      {% if admin_log %}
+      <ul class="actionlist">
+        {% for entry in admin_log %}
+        <li class="{% if entry.is_addition %}addlink{% endif %}{% if entry.is_change %}changelink{% endif %}{% if entry.is_deletion %}deletelink{% endif %}">
+          {% if entry.is_deletion or not entry.get_admin_url %}{{ entry.object_repr }}{% else %}<a href="{{ entry.get_admin_url }}">{{ entry.object_repr }}</a>{% endif %}
+          {% if entry.content_type %}<span class="mini quiet">{{ entry.content_type.name|capfirst }}</span>{% endif %}
+        </li>
+        {% endfor %}
+      </ul>
+      {% else %}<p class="medyxia-admin-empty">Aún no hay acciones registradas.</p>{% endif %}
+    </div>
+  </aside>
+</div>
+{% endblock %}
+{% block sidebar %}{% endblock %}

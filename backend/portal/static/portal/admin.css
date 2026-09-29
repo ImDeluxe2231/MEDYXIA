@@ -1,0 +1,282 @@
+/* Medyxia's presentation layer for Django Admin. Django's permissions and forms stay intact. */
+:root,
+html[data-theme="light"],
+html[data-theme="auto"] {
+  --primary: #0b78b5;
+  --secondary: #0b78b5;
+  --accent: #4fe1bf;
+  --header-color: #fff;
+  --header-link-color: #d6efff;
+  --header-branding-color: #fff;
+  --header-bg: #10243e;
+  --breadcrumbs-bg: #e9f3fb;
+  --breadcrumbs-fg: #526e88;
+  --breadcrumbs-link-fg: #086eaa;
+  --body-bg: #f4f8fd;
+  --body-fg: #20334c;
+  --body-quiet-color: #637c96;
+  --body-medium-color: #425d77;
+  --body-loud-color: #172c45;
+  --link-fg: #0879b4;
+  --link-hover-color: #055c91;
+  --link-selected-fg: #055c91;
+  --darkened-bg: #edf5fc;
+  --selected-bg: #e8f4fc;
+  --selected-row: #e9f6ff;
+  --border-color: #dce8f3;
+  --hairline-color: #e6eef6;
+  --button-bg: #087bb9;
+  --button-hover-bg: #06699f;
+  --default-button-bg: #087bb9;
+  --default-button-hover-bg: #06699f;
+  --mx-card: #fff;
+  --mx-card-soft: #f8fbff;
+  --mx-shadow: 0 14px 36px rgba(16, 48, 82, .07);
+  --mx-edge: #dce8f3;
+  --mx-header-edge: rgba(255, 255, 255, .13);
+}
+
+html[data-theme="dark"] {
+  --body-bg: #0d182a;
+  --body-fg: #e7f1fc;
+  --body-quiet-color: #a8bbd0;
+  --body-medium-color: #c7d8e8;
+  --body-loud-color: #fff;
+  --breadcrumbs-bg: #142c45;
+  --breadcrumbs-fg: #b2c8da;
+  --breadcrumbs-link-fg: #8edcf6;
+  --link-fg: #83d9f5;
+  --link-hover-color: #b5efff;
+  --link-selected-fg: #b5efff;
+  --darkened-bg: #1b304a;
+  --selected-bg: #203955;
+  --selected-row: #173e51;
+  --border-color: #29445f;
+  --hairline-color: #29445f;
+  --mx-card: #14263d;
+  --mx-card-soft: #172d47;
+  --mx-shadow: 0 16px 38px rgba(0, 0, 0, .18);
+  --mx-edge: #2a4763;
+}
+
+@media (prefers-color-scheme: dark) {
+  html[data-theme="auto"] {
+    --body-bg: #0d182a;
+    --body-fg: #e7f1fc;
+    --body-quiet-color: #a8bbd0;
+    --body-medium-color: #c7d8e8;
+    --body-loud-color: #fff;
+    --breadcrumbs-bg: #142c45;
+    --breadcrumbs-fg: #b2c8da;
+    --breadcrumbs-link-fg: #8edcf6;
+    --link-fg: #83d9f5;
+    --link-hover-color: #b5efff;
+    --link-selected-fg: #b5efff;
+    --darkened-bg: #1b304a;
+    --selected-bg: #203955;
+    --selected-row: #173e51;
+    --border-color: #29445f;
+    --hairline-color: #29445f;
+    --mx-card: #14263d;
+    --mx-card-soft: #172d47;
+    --mx-shadow: 0 16px 38px rgba(0, 0, 0, .18);
+    --mx-edge: #2a4763;
+  }
+}
+
+body { background: var(--body-bg); }
+#container { min-height: 100vh; }
+#header {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  min-height: 80px;
+  box-sizing: border-box;
+  padding: 12px clamp(20px, 3vw, 44px);
+  background: radial-gradient(circle at 12% -30%, #155c7c 0, transparent 38%), linear-gradient(110deg, #10243e, #112d4c);
+  border-bottom: 1px solid var(--mx-header-edge);
+  box-shadow: 0 8px 24px rgba(5, 24, 46, .16);
+}
+#branding { flex: none; }
+#site-name { margin: 0; padding: 0; }
+#site-name a.medyxia-admin-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  color: #fff;
+  text-decoration: none;
+}
+.medyxia-admin-mark {
+  display: inline-block;
+  width: 76px;
+  height: 43px;
+  flex: none;
+  background: url('medyxia-logo-transparente.png') center -22px / 86px 86px no-repeat;
+  filter: drop-shadow(0 2px 7px rgba(81, 214, 247, .3));
+}
+.medyxia-admin-brand-copy { display: grid; gap: 1px; }
+.medyxia-admin-brand-copy strong { font-size: 20px; line-height: 1.1; letter-spacing: -.04em; }
+.medyxia-admin-brand-copy small { color: #a9d4e9; font-size: 9px; font-weight: 750; letter-spacing: .15em; }
+#nav-global { order: 2; margin-left: auto; }
+.medyxia-admin-portal-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid rgba(116, 221, 238, .36);
+  border-radius: 10px;
+  padding: 8px 12px;
+  background: rgba(74, 188, 216, .10);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+#nav-global a:link, #nav-global a:visited { color: #c9f5ff; }
+#nav-global a:hover { color: #fff; background: rgba(74, 188, 216, .20); }
+#user-tools {
+  order: 3;
+  margin: 0;
+  color: #b5cee2;
+  font-size: 11px;
+  text-transform: none;
+  letter-spacing: 0;
+  white-space: normal;
+  line-height: 1.9;
+}
+#user-tools strong { color: #fff; font-size: 12px; }
+#user-tools a:link, #user-tools a:visited, #logout-form button { color: #c8deed; }
+#user-tools a:hover, #logout-form button:hover { color: #fff; text-decoration: underline; }
+#logout-form button { font-size: 11px; }
+.theme-toggle { margin-left: 6px; }
+.breadcrumbs { padding: 12px clamp(20px, 3vw, 44px); border-bottom: 1px solid var(--mx-edge); }
+#main { background: var(--body-bg); }
+#nav-sidebar { background: var(--mx-card); border-right: 1px solid var(--mx-edge); }
+#nav-sidebar .module { border: 0; box-shadow: none; }
+#nav-sidebar a { border-radius: 7px; }
+#nav-sidebar a:hover { background: var(--selected-bg); }
+#content { max-width: 1480px; padding: 34px clamp(18px, 3vw, 44px) 48px; box-sizing: border-box; }
+#content h1 { color: var(--body-loud-color); font-size: clamp(24px, 2.5vw, 30px); letter-spacing: -.04em; }
+
+.medyxia-admin-home #content { width: 100%; max-width: 1500px; margin: 0 auto; }
+.medyxia-admin-home #content.colMS { margin-right: 0; }
+.medyxia-admin-home #content-main { float: none; width: auto; min-width: 0; }
+.medyxia-admin-intro {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 30px;
+  padding: clamp(25px, 3vw, 38px);
+  border: 1px solid rgba(96, 208, 237, .22);
+  border-radius: 22px;
+  background: radial-gradient(circle at 80% 5%, rgba(56, 191, 219, .22), transparent 35%), linear-gradient(115deg, #102845, #124469);
+  color: #fff;
+  box-shadow: 0 18px 42px rgba(14, 51, 85, .2);
+}
+.medyxia-admin-eyebrow, .medyxia-admin-section-heading > span { color: #6fe5d0; font-size: 10px; font-weight: 800; letter-spacing: .18em; }
+.medyxia-admin-intro h1 { margin: 11px 0 8px; color: #fff !important; font-size: clamp(28px, 3vw, 38px) !important; font-weight: 750; }
+.medyxia-admin-intro p { margin: 0; color: #c4daec; font-size: 14px; line-height: 1.65; }
+.medyxia-admin-intro-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  flex: none;
+  padding: 11px 16px;
+  border-radius: 10px;
+  background: #0e91bf;
+  box-shadow: 0 8px 22px rgba(0, 16, 42, .2);
+  font-size: 12px;
+  font-weight: 750;
+  transition: transform .2s ease, background .2s ease;
+}
+.medyxia-admin-intro-link:link, .medyxia-admin-intro-link:visited { color: #fff; }
+.medyxia-admin-intro-link:hover { background: #12a7cb; transform: translateY(-2px); }
+.medyxia-admin-layout { display: grid; grid-template-columns: minmax(0, 1fr) 310px; align-items: start; gap: 24px; }
+.medyxia-admin-section-heading { margin: 0 0 18px; }
+.medyxia-admin-section-heading > span { color: var(--link-fg); }
+.medyxia-admin-section-heading h2 { margin: 5px 0 3px; color: var(--body-loud-color); font-size: 21px; letter-spacing: -.03em; }
+.medyxia-admin-section-heading p { color: var(--body-quiet-color); font-size: 12px; }
+.medyxia-admin-apps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 18px; }
+.medyxia-admin-apps .module,
+#recent-actions-module {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--mx-edge);
+  border-radius: 17px;
+  background: var(--mx-card);
+  box-shadow: var(--mx-shadow);
+}
+.medyxia-admin-apps .module { transition: transform .22s ease, box-shadow .22s ease; }
+.medyxia-admin-apps .module:hover { transform: translateY(-3px); box-shadow: 0 18px 40px rgba(13, 69, 106, .14); }
+.medyxia-admin-apps .module caption {
+  padding: 16px 19px;
+  background: var(--mx-card-soft);
+  border-bottom: 1px solid var(--mx-edge);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.medyxia-admin-apps .module caption a:link, .medyxia-admin-apps .module caption a:visited { color: var(--body-medium-color); }
+.medyxia-admin-apps .module table { width: 100%; }
+.medyxia-admin-apps .module th, .medyxia-admin-apps .module td { padding: 13px 16px; border-bottom: 1px solid var(--hairline-color); }
+.medyxia-admin-apps .module tr:last-child th, .medyxia-admin-apps .module tr:last-child td { border-bottom: 0; }
+.medyxia-admin-apps .module th a { font-weight: 750; }
+.medyxia-admin-apps .module td a { font-size: 11px; }
+.medyxia-admin-apps .module tr:hover { background: var(--selected-bg); }
+#content-related { width: auto; margin: 0; float: none; }
+#recent-actions-module { padding: 0; }
+#recent-actions-module h2 { padding: 18px 20px 5px; background: none; color: var(--body-loud-color); font-size: 15px; }
+.medyxia-admin-aside-intro { margin: 0; padding: 0 20px 16px; border-bottom: 1px solid var(--mx-edge); color: var(--body-quiet-color); font-size: 12px; }
+#recent-actions-module .actionlist { padding: 8px 20px 18px; }
+#recent-actions-module .actionlist li { padding: 10px 0; border-bottom: 1px solid var(--hairline-color); }
+#recent-actions-module .actionlist li:last-child { border-bottom: 0; }
+#recent-actions-module .actionlist .mini { display: block; margin-top: 3px; color: var(--body-quiet-color); }
+.medyxia-admin-empty { margin: 0; padding: 22px 20px; color: var(--body-quiet-color); font-size: 12px; }
+
+/* The same surfaces carry through to lists, forms, and permission management. */
+body:not(.medyxia-admin-home) #content .module,
+body:not(.medyxia-admin-home) #changelist,
+body:not(.medyxia-admin-home) fieldset.module,
+body:not(.medyxia-admin-home) .inline-group {
+  border: 1px solid var(--mx-edge);
+  border-radius: 14px;
+  background: var(--mx-card);
+  box-shadow: var(--mx-shadow);
+  overflow: hidden;
+}
+body:not(.medyxia-admin-home) .module h2,
+body:not(.medyxia-admin-home) .module caption,
+body:not(.medyxia-admin-home) .inline-group h2 {
+  background: var(--mx-card-soft);
+  color: var(--body-loud-color);
+  border-bottom: 1px solid var(--mx-edge);
+}
+#changelist .results { overflow-x: auto; }
+#changelist table tbody tr:hover { background: var(--selected-bg); }
+input, textarea, select { border-radius: 8px; }
+input:focus, textarea:focus, select:focus { outline-color: #32afd1; }
+.button, input[type=submit], input[type=button], .submit-row input, a.button { border-radius: 8px; transition: transform .18s ease, filter .18s ease; }
+.button:hover, input[type=submit]:hover, input[type=button]:hover, .submit-row input:hover, a.button:hover { filter: brightness(1.08); }
+.submit-row { border-radius: 12px; border-color: var(--mx-edge); background: var(--mx-card-soft); }
+.object-tools a { border-radius: 8px; }
+
+@media (max-width: 1180px) {
+  #header { flex-wrap: wrap; gap: 10px 20px; }
+  #nav-global { margin-left: auto; }
+  #user-tools { flex-basis: 100%; text-align: left; }
+  .medyxia-admin-layout { grid-template-columns: 1fr; }
+  #content-related { max-width: none; }
+}
+@media (max-width: 760px) {
+  #header { padding: 12px 18px; }
+  #nav-global { order: 3; margin-left: 0; }
+  #user-tools { order: 2; flex-basis: auto; margin-left: auto; }
+  .medyxia-admin-portal-link { padding: 6px 10px; }
+  #content { padding: 22px 16px 38px; }
+  .medyxia-admin-intro { align-items: flex-start; flex-direction: column; gap: 18px; }
+  .medyxia-admin-apps { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .medyxia-admin-apps .module, .medyxia-admin-intro-link, .button, input[type=submit], input[type=button] { transition: none; }
+  .medyxia-admin-apps .module:hover, .medyxia-admin-intro-link:hover { transform: none; }
+}

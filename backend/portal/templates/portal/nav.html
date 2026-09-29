@@ -1,0 +1,8 @@
+<nav class="portal-nav" aria-label="Navegación del portal">
+<a href="{% url 'portal-home' %}" {% if active == 'home' %}aria-current="page"{% endif %}><span>◫</span> Resumen general</a>
+<a href="{% url 'portal-inbox' %}" {% if active == 'inbox' %}aria-current="page"{% endif %}><span>▤</span> Todas las solicitudes</a>
+<a href="{% url 'portal-inbox' %}?kind=demo" {% if active == 'demo' %}aria-current="page"{% endif %}><span>◈</span> Solicitudes de demo</a>
+<a href="{% url 'portal-inbox' %}?kind=contact" {% if active == 'contact' %}aria-current="page"{% endif %}><span>✉</span> Consultas de contacto</a>
+<a href="{% url 'portal-inbox' %}?kind=complaint" {% if active == 'complaint' %}aria-current="page"{% endif %}><span>▣</span> Reclamaciones</a>
+<a href="{% url 'portal-inbox' %}?kind=testimonial" {% if active == 'testimonial' %}aria-current="page"{% endif %}><span>☆</span> Comentarios</a>
+{% if request.user.is_superuser %}<a href="/admin/" class="technical-link"><span>⚙</span> Administración técnica ↗</a>{% endif %}</nav>

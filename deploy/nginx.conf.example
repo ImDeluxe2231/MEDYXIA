@@ -1,0 +1,46 @@
+# Ejemplo para un servidor Linux con Nginx. Reemplazar example.com, rutas y
+# certificados antes de usarlo. Ejecutar `nginx -t` antes de recargar Nginx.
+# El proceso WSGI de Django debe escuchar solo en 127.0.0.1:8000.
+
+server {
+    listen 80;
+    server_name example.com;
+    return 301 https://example.com$request_uri;
+}
+
+server {
+    listen 443 ssl;
+    server_name example.com;
+    root /srv/medyxia/frontend/dist;
+    index index.html;
+
+    ssl_certificate /etc/letsencrypt/live/example.com/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/example.com/privkey.pem;
+
+    add_header Strict-Transport-Security "max-age=31536000" always;
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header X-Frame-Options "DENY" always;
+    add_header Referrer-Policy "same-origin" always;
+    add_header Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https://images.unsplash.com; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'" always;
+
+    client_max_body_size 64k;
+
+    location /static/ {
+        alias /srv/medyxia/backend/staticfiles/;
+        try_files $uri =404;
+    }
+
+    # Estas páginas y archivos se generan en Django; no deben caer en index.html.
+    location ~ ^/(api/|gestion/|admin/|privacidad/|terminos/|cookies/|robots\.txt$|sitemap\.xml$) {
+        proxy_pass http://127.0.0.1:8000;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $remote_addr;
+        proxy_hide_header Content-Security-Policy;
+    }
+
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+}
