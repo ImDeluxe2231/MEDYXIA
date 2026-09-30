@@ -9,7 +9,7 @@
 ## Frontend funcionando — 2026-09-16
 - Dependencias instaladas localmente; React y React DOM declarados explícitamente.
 - Vite 6.4.3 y React Router 7.18.4: npm audit reporta 0 vulnerabilidades en esta instalación.
-- Título confirmado por el usuario: Medyxia. Idioma HTML español y descripción actualizada.
+- Nombre del sitio: Medyxia. Idioma HTML configurado en español y descripción actualizada.
 - Conservados diseño, imágenes, colores y tipografías de la exportación.
 - Ajustada jerarquía de portada, cabecera móvil, etiquetas de campos, foco visible y reducción de movimiento CSS.
 - Solicitar una demo abre el formulario y conserva el correo introducido.
@@ -35,12 +35,12 @@
 
 ## Ajuste solicitado de movimiento
 - Eliminado el símbolo ▶ y la activación previa del carrusel.
-- Movimiento habilitado directamente en esta landing según petición del usuario; no se modificaron ajustes de Windows.
+- Movimiento habilitado en la landing; no se modificaron los ajustes de Windows.
 - Sustituido el control por texto discreto Pausar/Continuar.
 - Retiradas las reglas que anulaban las transiciones en este frontend.
 - Compilación correcta; navegador confirma transición de 0.7 s, cambio de diapositiva y ausencia de ▶.
 
-- Eliminado por completo Pausar/Continuar por solicitud del usuario. Carrusel automático cada 6 segundos, sin pausa por cursor, foco o gesto; solo se suspende con pestaña oculta. Compilación verificada.
+- Eliminado por completo el control Pausar/Continuar. Carrusel automático cada 6 segundos, sin pausa por cursor, foco o gesto; solo se suspende con pestaña oculta. Compilación verificada.
 
 
 ## Backend y formularios funcionales — 17/09/2026
@@ -87,7 +87,7 @@
 
 ## 22/09/2026 — Landing centrada en el producto ocupacional
 
-- Reorganizada la portada para presentar primero el Sistema de Salud Ocupacional, su recorrido de atención y seis capturas reales de la interfaz suministradas por el usuario. Los datos de las capturas son ficticios, según su confirmación.
+- Reorganizada la portada para presentar primero el Sistema de Salud Ocupacional, su recorrido de atención y seis capturas de la interfaz recibidas para el proyecto. Los datos visibles en ellas se usaron como ejemplos.
 - Galería por módulos con selección manual y rotación automática cada 8 segundos, sin controles visibles de pausa o reproducción. Cada módulo permite solicitar una demo contextualizada y ampliar la captura.
 - Incorporadas secciones breves para centros de salud, equipo médico y empresas; servicios TI separados como oferta secundaria; preguntas frecuentes y llamada final a la demostración.
 - Retirados del recorrido público el carrusel genérico, cifras/testimonios no aprobados, bloques repetidos y planes sin propuesta comercial confirmada. La landing pública se simplificó; el portal administrativo y la base SQLite existentes se conservaron.

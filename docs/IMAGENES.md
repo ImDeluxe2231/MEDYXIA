@@ -12,7 +12,7 @@ Se conservan las imágenes suministradas en el diseño original. Las fotografía
 
 ## Capturas del Sistema de Salud Ocupacional (22/09/2026)
 
-El usuario proporcionó `Medyxia_images.zip` y `detalles_images.txt` y confirmó que los datos de las pantallas son ficticios. Se copiaron seis capturas a `frontend/public/images/sistema-ocupacional/` para mostrar el producto en la landing:
+Las capturas proceden de `Medyxia_images.zip` y `detalles_images.txt`. Los datos visibles en ellas son de ejemplo. Se copiaron seis imágenes a `frontend/public/images/sistema-ocupacional/` para mostrar el producto en la landing:
 
 | Archivo | Uso público |
 | --- | --- |

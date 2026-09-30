@@ -1,3 +1,4 @@
-This Figma Make file includes components from [shadcn/ui](https://ui.shadcn.com/) used under [MIT license](https://github.com/shadcn-ui/ui/blob/main/LICENSE.md).
+# Atribuciones del frontend
 
-This Figma Make file includes photos from [Unsplash](https://unsplash.com) used under [license](https://unsplash.com/license).
+- Algunos componentes de interfaz se basan en [shadcn/ui](https://ui.shadcn.com/), distribuido bajo la [licencia MIT](https://github.com/shadcn-ui/ui/blob/main/LICENSE.md).
+- Las fotografías de [Unsplash](https://unsplash.com) se utilizan conforme a su [licencia](https://unsplash.com/license). El detalle de los recursos fotográficos empleados está en [IMAGENES.md](../docs/IMAGENES.md).

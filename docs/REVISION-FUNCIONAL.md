@@ -11,7 +11,7 @@
 | Panel privado | Conteos de base local, búsqueda, filtros, estados y notas |
 | Administración | Acceso con usuario y permisos; detalles, responsables, moderación y contenido |
 | Footer | Destinos conectados a secciones, planes y contenidos administrables |
-| Privacidad, términos y otros documentos | Estructura funcional; contenido pendiente de aprobación, sin inventar textos |
+| Privacidad, términos y otros documentos | Estructura funcional; contenido sujeto a revisión antes de su publicación |
 | Correos | Backend de archivos locales, sin envíos externos |
 | PostgreSQL | Configuración preparada, no instalado/conectado; pruebas con SQLite |
 | Sistema clínico del ZIP | Prototipo de demostración, no un sistema clínico operativo |

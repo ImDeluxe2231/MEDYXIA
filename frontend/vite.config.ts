@@ -23,8 +23,7 @@ export default defineConfig({
   preview: { proxy: { '/api': 'http://127.0.0.1:8000' } },
   plugins: [
     figmaAssetResolver(),
-    // The React and Tailwind plugins are both required for Make, even if
-    // Tailwind is not being actively used – do not remove them
+    // React y Tailwind forman parte de la compilación del frontend.
     react(),
     tailwindcss(),
   ],

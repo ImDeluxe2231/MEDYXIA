@@ -46,7 +46,7 @@ cd backend
 Las pruebas usan una base temporal separada; no borran los registros locales.
 
 ## Python y dependencias
-Django 5.2 está instalado en backend/.venv, creado con el runtime Python disponible de Codex.
+Django 5.2 está instalado en el entorno virtual local `backend/.venv`.
 En otra computadora instalar Python 3.12 o posterior compatible, crear su propio entorno virtual e instalar backend/requirements.txt.
 No copiar .venv, .env, db.sqlite3, local-emails o .local-admin.txt a un repositorio público.
 

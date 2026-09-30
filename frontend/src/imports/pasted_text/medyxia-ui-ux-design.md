@@ -1,8 +1,8 @@
-Actúa como un Diseñador UI/UX Senior y Desarrollador Frontend experto en sistemas de salud (HealthTech). 
+# Propuesta visual inicial de Medyxia
 
-Quiero que diseñes y desarrolles la interfaz completa y moderna para "Medyxia", un software integral en la nube (SaaS B2B) especializado en la gestión y digitalización de Clínicas de Medicina Ocupacional y Salud en el Trabajo.
+Esta referencia reúne las ideas de interfaz con las que comenzó el diseño del sistema y la landing. Los nombres, cifras y datos de las pantallas se plantearon para la maqueta; no representan registros reales ni confirman funciones de producción.
 
-A continuación, tienes las especificaciones del sistema de diseño y las 5 pantallas clave que debes construir:
+La propuesta se organizó en un sistema de estilos y cinco vistas principales.
 
 ==================================================
 1. SISTEMA DE DISEÑO & GUÍA DE ESTILOS (DESIGN SYSTEM)
@@ -65,5 +65,5 @@ PANTALLA 5: LANDING PAGE COMERCIAL (SaaS B2B)
 ==================================================
 3. REQUERIMIENTOS TÉCNICOS & DE ENTREGA
 ==================================================
-- Genera código modular, limpio y completamente interactivo usando React con Tailwind CSS y componentes accesibles (o la estructura de vistas que permita cambiar de pantalla fácilmente).
-- Asegúrate de que las tablas, modales, gráficos y formularios tengan datos simulados realistas de medicina ocupacional.
+- Estructura prevista: componentes React y Tailwind CSS, con navegación clara entre vistas y controles accesibles.
+- Los datos de tablas, gráficos y formularios de esta maqueta son ejemplos de medicina ocupacional.

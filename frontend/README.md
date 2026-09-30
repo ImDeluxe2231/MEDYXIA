@@ -1,11 +1,24 @@
+# Frontend de Medyxia
 
-  # MEDYXIA CASI FIN (Copia)
+Interfaz pública desarrollada con React, TypeScript, Vite y Tailwind CSS. El backend Django gestiona los formularios, las páginas legales y el portal administrativo.
 
-  This is a code bundle for MEDYXIA CASI FIN (Copia). The original project is available at https://www.figma.com/design/PksdjcH1DDMq2UA2ng6NVQ/MEDYXIA-CASI-FIN--Copia-.
+## Desarrollo local
 
-  ## Running the code
+Desde esta carpeta:
 
-  Run `npm i` to install the dependencies.
+```powershell
+npm ci
+npm run dev
+```
 
-  Run `npm run dev` to start the development server.
-  
+Para generar los archivos que sirve el sitio integrado:
+
+```powershell
+npm run build
+```
+
+El procedimiento para iniciar frontend y backend juntos está en [la guía del proyecto](../docs/COMO-EJECUTAR.md).
+
+## Referencia visual
+
+La primera versión de la interfaz partió de [este diseño de Figma](https://www.figma.com/design/PksdjcH1DDMq2UA2ng6NVQ/MEDYXIA-CASI-FIN--Copia-). Las decisiones y contenidos actuales se mantienen en este repositorio.
