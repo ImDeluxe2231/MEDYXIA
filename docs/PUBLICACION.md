@@ -11,7 +11,11 @@ Esta guía prepara el sitio para un dominio `.com`. Sustituye `tudominio.com` po
 
 ## Información legal y cookies
 
-Los enlaces del pie muestran los términos y la información de cookies publicados. Blog, documentación API, estado e información adicional de protección de datos presentan una pestaña «Próximamente» hasta que exista contenido verificado. El aviso inicial explica que actualmente solo hay cookies técnicas de sesión y seguridad; no hay categorías opcionales de analítica o publicidad que se puedan aceptar o rechazar. Si se incorpora una herramienta de ese tipo, hay que actualizar la política y añadir una elección efectiva antes de activarla.
+Para una vista estática en Netlify, las páginas `/privacidad/`, `/terminos/` y `/cookies/` deben estar dentro de `frontend/dist/`. Sus archivos fuente están en `frontend/public/` y Vite los copia al compilar. Si se modifica alguno de esos textos en Django, ejecuta `backend/.venv/Scripts/python.exe backend/export_legal_pages.py` desde la raíz del proyecto y luego `npm run build` dentro de `frontend/` antes de volver a publicar `frontend/dist/`. El enlace «Protección de datos» lleva a la política de privacidad.
+
+Netlify sirve estas páginas estáticas, pero no ejecuta Django. Los formularios, el asistente y el portal administrativo necesitan el backend de producción y una configuración de API accesible desde el frontend.
+
+Los enlaces del pie muestran la política de privacidad, los términos y la información de cookies publicados. Blog, documentación API y estado presentan una pestaña «Próximamente» hasta que exista contenido verificado. El aviso inicial explica que actualmente solo hay cookies técnicas de sesión y seguridad; no hay categorías opcionales de analítica o publicidad que se puedan aceptar o rechazar. Si se incorpora una herramienta de ese tipo, hay que actualizar la política y añadir una elección efectiva antes de activarla.
 
 Antes de abrir el dominio, confirma que los términos publicados coinciden con las condiciones comerciales reales y que la política de privacidad identifica al proveedor de alojamiento y cualquier transferencia internacional que corresponda. Revisar ambos textos con asesoría legal es prudente antes de recibir formularios públicos.
 

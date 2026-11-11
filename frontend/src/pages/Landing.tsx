@@ -2575,13 +2575,14 @@ function TestimonialsSection() {
 }
 
 function SplashScreen() {
+  const splashLogo = "/assets/medyxia-splash-logo.png";
   return (
     <div className="medyxia-splash" role="status" aria-label="Cargando Medyxia">
       <div className="medyxia-splash-content" aria-hidden="true">
         <div className="medyxia-splash-logo">
-          <img src={imgLogo} alt="" className="medyxia-splash-logo-image medyxia-splash-logo-gray" />
+          <img src={splashLogo} alt="" className="medyxia-splash-logo-image medyxia-splash-logo-gray" />
           <div className="medyxia-splash-logo-color">
-            <img src={imgLogo} alt="" className="medyxia-splash-logo-image" />
+            <img src={splashLogo} alt="" className="medyxia-splash-logo-image" />
           </div>
           <span className="medyxia-splash-wave" />
         </div>
@@ -2616,7 +2617,7 @@ export default function Landing() {
     splashTimer.current = window.setTimeout(() => {
       setSplashRun(null);
       splashTimer.current = null;
-    }, 2000);
+    }, 2400);
     return () => { if (splashTimer.current !== null) window.clearTimeout(splashTimer.current); };
   }, []);
 
@@ -2668,7 +2669,7 @@ export default function Landing() {
       else scrollToSection(href, false);
       setSplashRun(null);
       splashTimer.current = null;
-    }, 2000);
+    }, 2400);
   };
 
   return (
@@ -3500,7 +3501,7 @@ export default function Landing() {
                 <a href="/privacidad/" className="text-slate-300 sm:text-slate-600 text-xs hover:text-white transition-colors">Privacidad</a>
                 <a href="/terminos/" className="text-slate-300 sm:text-slate-600 text-xs hover:text-white transition-colors">Términos y condiciones</a>
                 <a href="/cookies/" className="text-slate-300 sm:text-slate-600 text-xs hover:text-white transition-colors">Cookies</a>
-                <button type="button" onClick={() => setContentSlug("dpia")} className="text-slate-300 sm:text-slate-600 text-xs hover:text-white transition-colors">Protección de datos</button>
+                <a href="/privacidad/" className="text-slate-300 sm:text-slate-600 text-xs hover:text-white transition-colors">Protección de datos</a>
                 {/* Libro de Reclamaciones badge */}
                 <button
                   onClick={() => setShowLibro(true)}
