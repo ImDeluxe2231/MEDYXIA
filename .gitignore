@@ -18,3 +18,9 @@ backend/staticfiles/
 
 referencia/
 evidencias/
+
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+.scannerwork/
